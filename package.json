@@ -3,7 +3,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "prebuild": "npm run build --prefix front",
+    "prebuild": "npm run build --prefix front && npm run generate && npm run migrate",
     "build": "tsc",
     "start": "node dist/index.js",
     "generate": "prisma generate",
