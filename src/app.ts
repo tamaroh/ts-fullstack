@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 import { serveStatic } from '@hono/node-server/serve-static'
-import checkHealth from './repository'
+import checkHealth from './repository.js'
 
 const app = new Hono()
 
