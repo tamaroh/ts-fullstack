@@ -1,28 +1,20 @@
 {
   "name": "ts-fullstack",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/tamaroh/ts-fullstack#readme",
+  "bugs": {
+    "url": "https://github.com/tamaroh/ts-fullstack/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tamaroh/ts-fullstack.git"
+  },
+  "license": "ISC",
+  "author": "tamaroh",
   "type": "module",
+  "main": "index.js",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "prebuild": "npm i && npm i --prefix front && npm run build --prefix front && npm run generate && npm run migrate",
-    "build": "tsc",
-    "start": "node dist/index.js",
-    "generate": "prisma generate",
-    "migrate": "prisma migrate dev"
-  },
-  "dependencies": {
-    "@hono/node-server": "^2.1.4",
-    "@prisma/adapter-pg": "^7.10.1",
-    "@prisma/client": "^7.10.1",
-    "dotenv": "^18.0.10",
-    "hono": "^5.0.0",
-    "pg": "^8.23.1"
-  },
-  "devDependencies": {
-    "@hono/cli": "^1.0.0",
-    "@types/node": "^26.1.1",
-    "@types/pg": "^8.23.1",
-    "tsx": "^4.23.0",
-    "prisma": "^7.10.1",
-    "typescript": "^7.0.2"
+    "test": "vitest"
   }
 }
