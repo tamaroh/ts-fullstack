@@ -21,7 +21,7 @@
     "migrate:deploy": "prisma migrate deploy",
     "seed": "prisma db seed",
     "generate": "prisma generate",
-    "dev": "tsx --watch src/index.ts",
+    "dev": "npm run build --prefix front && tsx --watch src/index.ts",
     "build:front": "npm run build --prefix front",
     "build:back": "tsc",
     "build": "npm run generate && npm run build:front && npm run build:back",
@@ -35,14 +35,19 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/eslint": "^9.6.1",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "prisma": "^7.10.1",
     "supertest": "^7.3.2",
     "tsx": "^4.23.18",
-    "typescript": "^7.1.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.79.0",
     "vitest": "^5.1.2"
   },
   "overrides": {
