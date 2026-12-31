@@ -21,7 +21,9 @@
     "seed": "prisma db seed",
     "generate": "prisma generate",
     "dev": "tsx --watch src/index.ts",
-    "build": "tsc",
+    "build:front": "npm run build --prefix front",
+    "build:back": "tsc",
+    "build": "npm run generate && npm run build:front && npm run build:back",
     "start": "node dist/index.js"
   },
   "dependencies": {
