@@ -10,12 +10,12 @@ app.get('/api/item', async (req, res) => {
   const result = await prisma.item.findMany();
   return res.json(result);
 });
-// app.post('/api/items', async (req, res) => {
-//   const body = req.body;
-//   const result = await prisma.item.create({ data: body });
-//   if (result) return res.status(201).send(result);
-//   return res.status(500);
-// })
+app.post('/api/item', async (req, res) => {
+  const body = req.body;
+  const result = await prisma.item.create({ data: body });
+  if (result) return res.status(201).send(result);
+  return res.status(500);
+})
 app.use(express.static(frontDist));
 
 export default app;
