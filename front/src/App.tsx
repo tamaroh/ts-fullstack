@@ -1,25 +1,28 @@
 import { useEffect, useState } from "react"
-type Health = {
-  api: boolean,
-  dbConnected: boolean
-}
-
+type Item = {
+  id: number;
+  name: string;
+  created: string;
+  updated: string;
+};
 function App() {
-  const [status, setStatus] = useState<Health | null>(null);
-  useEffect(() => {
-    checkStatus().then(setStatus)
-  }, [])
-  async function checkStatus () {
-    const result = await fetch('/api/health');
-    return await result.json();
+  const [items, setItems] = useState<Item[]>([]);
+  async function getItems () {
+    try {
+      const response = await fetch('/api/item');
+      const result = await response.json();
+      setItems(result);
+    } catch(error) {
+      console.log(error);
+    }
   }
-  
-  return (
-    <><h1>status</h1>
-    <p>API? {status?.api ? "OK" : "error"}</p>
-    <p>DB? {status?.dbConnected ? "OK" : "error"}</p>
-    </>
-  )
+  useEffect (() => {
+    getItems();
+  }, [])
+  return <>
+  <h2>frontend</h2>
+  {items.map(item => <p key={item.id}>{item.name}</p>)}
+  </>
 }
 
 export default App
